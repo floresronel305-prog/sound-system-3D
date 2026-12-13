@@ -8,6 +8,10 @@
 <div id="joy"><div id="knob"></div></div>
 <div id="tb"><button data-k="r">⟳ Rotate</button><button data-k="v">📷 Cam</button><button data-k="s">🏃 Run</button></div>
 <div class="pn" id="menu"></div><div class="pn" id="help"></div><div class="pn" id="shop"></div><div class="pn" id="mix"></div><div class="pn" id="trav"></div><div class="pn" id="info"></div>
+<div id="err" style="display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:200;background:#7f1d1d;color:#fff;padding:10px;border-radius:8px;font:12px monospace;user-select:text"></div>
+<script>function showErr(t){var e=document.getElementById('err');e.style.display='block';e.textContent=t}
+addEventListener('error',function(v){if(v.message)showErr('ERROR: '+v.message+' ('+String(v.filename).split('/').pop()+':'+v.lineno+')')});
+addEventListener('load',function(){if(!window.THREE)showErr('Hindi na-load ang 3D. Kailangan ng internet. Buksan sa Chrome at i-reload.')})</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
