@@ -11,3 +11,7 @@ j.addEventListener('touchend',()=>{jt=null;JX=JY=0;kn.style.transform=''});const
 cv.addEventListener('touchstart',e=>{for(const t of e.changedTouches)ls[t.identifier]=[t.clientX,t.clientY]});
 cv.addEventListener('touchmove',e=>{for(const t of e.changedTouches){const l=ls[t.identifier];if(l){P.yaw-=(t.clientX-l[0])*.006;P.pitch=clamp(P.pitch-(t.clientY-l[1])*.006,-1.3,1.3);ls[t.identifier]=[t.clientX,t.clientY]}}});
 document.querySelectorAll('#tb button').forEach(b=>b.addEventListener('touchstart',e=>{e.preventDefault();const k=b.dataset.k;if(k==='e')act();if(k==='r')rot();if(k==='v')P.tp=!P.tp;if(k==='s')runT=!runT},{passive:false}))}
+
+/* Landscape + fullscreen (Android locks orientation in fullscreen; iPhone: rotate manually) */
+function goLandscape(){try{const r=document.documentElement,p=r.requestFullscreen?r.requestFullscreen():Promise.resolve();p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+let _fs=0;addEventListener('touchend',()=>{if(!_fs){_fs=1;goLandscape()}});

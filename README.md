@@ -15,6 +15,7 @@ Built with [Three.js](https://threejs.org/) r128 (loaded from cdnjs) and the Web
 sound-system-simulator-3d/
 ├── index.html
 ├── style.css
+├── manifest.json
 ├── utils.js
 ├── catalog.js
 ├── state.js
@@ -72,6 +73,18 @@ CAT.push({id: CAT.length, t: 'speaker', n: 'My Custom Speaker 500', p: 25000, w:
 ```
 
 Types: `speaker, sub, amp, mixer, light, gen, dsp, mic, cable, conn, truss, stage, led, tool`. Add new locations in `LOC` and new event rules in `REQ` (same file).
+
+## Graphics
+
+Physically based rendering with procedural textures (concrete, wood, grass, brushed metal, tolex, perforated grilles), baked environment reflections, soft shadows, ACES filmic tone mapping, and in **Realistic** mode: 4x MSAA, HDR bloom on lights and LED walls, vignette and film grain. Equipment has rounded tolex cabinets, see-through perforated grilles over lathe-turned speaker cones, rack gear with LEDs, and par cans with volumetric light beams. Toggle **Graphics** in the menu. Phones default to Standard for speed. Realistic mode loads post-processing scripts from jsDelivr (pinned to three@0.128.0) and falls back to Standard automatically if they cannot load.
+
+## Your own music
+
+Open the Mixer (M), press **+ Add your music**, and pick MP3, WAV, OGG or M4A files from your phone or PC. Choose **Play this** on a track. Your music goes through the in-game speakers, amps, bass and treble, and the speaker cones, lights and crowd react to its bass. Tracks play one after another. Uploaded music is not saved between sessions, so add it again after reloading. The built-in beats are still available as a fallback.
+
+## Landscape mode
+
+The game is built for landscape. On phones in portrait it shows a rotate prompt. Press **Fullscreen / Landscape** in the menu (or touch the screen once) to go fullscreen and lock landscape on Android. On iPhone, rotate manually or use Share > Add to Home Screen to launch it fullscreen. `manifest.json` sets landscape and fullscreen for installed use.
 
 ## Saving
 
