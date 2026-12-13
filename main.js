@@ -8,8 +8,8 @@ let last=performance.now(),ht=0,et=1,st=0;const C=new THREE.Color(),HD=new THREE
 const col=(h,l)=>C.setHSL(h%1,1,l).convertSRGBToLinear();
 const isOn=it=>{const t=it.e.t;if(t==='gen')return links.some(k=>k.a===it);if(t==='mic')return S.sig.has(it)||links.some(k=>k.a===it&&S.pw&&S.pw(k.b));return!!(S.pw&&S.ok&&S.pw(it))};
 const CTX={t:0,dt:0,on:false,play:false,lvl:0};
-function frame(t){requestAnimationFrame(frame);const raw=Math.max(0,(t-last)/1000),dt=Math.min(.05,raw);last=t;if(document.hidden)return;if(raw<.5)adapt(raw);
-if(!ui){let fx=(K.KeyW?1:0)-(K.KeyS?1:0)-JY,rx=(K.KeyD?1:0)-(K.KeyA?1:0)+JX;const l=Math.hypot(fx,rx);if(l>1){fx/=l;rx/=l}const sp=(K.ShiftLeft||runT?8:4)*dt,f=[-Math.sin(P.yaw),-Math.cos(P.yaw)],r=[Math.cos(P.yaw),-Math.sin(P.yaw)];let nx=clamp(P.x+(f[0]*fx+r[0]*rx)*sp,-B.x,B.x),nz=clamp(P.z+(f[1]*fx+r[1]*rx)*sp,-B.z,B.z);P.x=nx;P.z=nz}
+function frame(t){requestAnimationFrame(frame);const raw=Math.max(0,(t-last)/1000),dt=Math.min(.05,raw);last=t;if(document.hidden)return;if(raw<.5)adapt(raw);ctlTick(dt);
+if(!ui){let fx=(K.KeyW?1:0)-(K.KeyS?1:0)-JY-GP.my,rx=(K.KeyD?1:0)-(K.KeyA?1:0)+JX+GP.mx;const l=Math.hypot(fx,rx);if(l>1){fx/=l;rx/=l}const sp=(K.ShiftLeft||K.ShiftRight||runT||GP.run?8:4)*dt,f=[-Math.sin(P.yaw),-Math.cos(P.yaw)],r=[Math.cos(P.yaw),-Math.sin(P.yaw)];let nx=clamp(P.x+(f[0]*fx+r[0]*rx)*sp,-B.x,B.x),nz=clamp(P.z+(f[1]*fx+r[1]*rx)*sp,-B.z,B.z);const q=walk(P.x,P.z,nx,nz);P.x=q[0];P.z=q[1]}
 et+=dt;if(dirty||et>.1){et=0;evalSys();dirty=false}
 let moved=!!carry;
 for(const it of items){if(it.loc!==cur||!it.m.visible)continue;if(it===carry){it.x=Math.round((P.x-Math.sin(P.yaw)*2.4)*2)/2;it.z=Math.round((P.z-Math.cos(P.yaw)*2.4)*2)/2;it.y=topAt(it,it.x,it.z)+.15;it.vy=0}else{const tg=topAt(it,it.x,it.z);if(it.y>tg+.001){moved=true;it.vy-=20*dt;it.y+=it.vy*dt;if(it.y<=tg){it.y=tg;it.vy=0}}else{it.y=tg;it.vy=0}}

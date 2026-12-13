@@ -28,5 +28,5 @@ function sell(){const it=carry;if(!it)return;const back=Math.round((it.paid===un
 const SETUPS={pro:{n:'Pro setup',mode:'concert',at:'c',list:[['gen',3,13],['mixer',1,13],['dsp',1,13],['mic',2,10],['amp',4,4],['speaker',8,13],['sub',4,13],['truss',2,6],['light',8,10],['led',2,10],['cable',1,5],['conn',1,5],['tool',1,5]]},
 battle:{n:'Battle setup',mode:'battle',at:'e',list:[['gen',4,13],['mixer',1,13],['dsp',1,13],['mic',1,10],['amp',7,4],['tn24',4,13],['mcv',8,13],['speaker',8,13],['truss',2,6],['light',8,12],['led',2,13]]}};
 function setup(k){const s=SETUPS[k];if(items.length&&!confirm('Load the '+s.n+'? It replaces your current gear.'))return;reset();mode=s.mode;mix.master=.85;lightsOn=true;setScene(s.at);
-let b=0;for(const [t,n,m] of s.list)for(let i=0;i<n;i++){const bs=t==='amp'?AB:BR,e=CAT.find(c=>c.t===t&&c.b===bs[b++%bs.length]&&c.m===m);if(e)addItem(e.id,cur,0,0,0).paid=0}
+let b=0;for(const [t,n,m] of s.list)for(let i=0;i<n;i++){const bs=t==='amp'?AB:BR,br=bs[b++%bs.length],e=CAT.find(c=>c.t===t&&c.b===br&&c.m===m)||CAT.find(c=>c.t===t&&c.m===m);if(e)addItem(e.id,cur,0,0,0).paid=0}
 arrange();items.forEach(i=>i.m.visible=true);autoWire(true);startEvent();save(true);closeP();msg(s.n+' is ready. Tap PLAY')}

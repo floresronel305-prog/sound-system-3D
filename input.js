@@ -5,7 +5,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.code==='Escap
 const P2={KeyB:'shop',KeyM:'mix',KeyT:'trav'}[c];if(P2){ui===P2?back():openP(P2);return}if(ui)return;if(c==='KeyE')act();if(c==='KeyR')rot();if(c==='KeyV')P.tp=!P.tp;if(c==='KeyC')togCable()});
 addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',clearKeys);
 cv.addEventListener('mousedown',()=>{if(ui||COARSE)return;if(document.pointerLockElement!==cv)cv.requestPointerLock();else act()});
-addEventListener('mousemove',e=>{if(document.pointerLockElement===cv){P.yaw-=e.movementX*.0025;P.pitch=clamp(P.pitch-e.movementY*.0025,-1.3,1.3)}});
+addEventListener('mousemove',e=>{if(document.pointerLockElement===cv&&Math.abs(e.movementX)<180&&Math.abs(e.movementY)<180){P.yaw-=e.movementX*.0025;P.pitch=clamp(P.pitch-e.movementY*.0025,-1.3,1.3)}});
 if('ontouchstart'in window||navigator.maxTouchPoints>0){document.body.classList.add('touch');const j=$('joy'),kn=$('knob');let jt=null;
 const move=t=>{const r=j.getBoundingClientRect();let x=(t.clientX-r.left-r.width/2)/(r.width/2),y=(t.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}JX=x;JY=y;kn.style.transform=`translate(${x*30}px,${y*30}px)`};
 const end=e=>{for(const t of e.changedTouches)if(t.identifier===jt){jt=null;JX=JY=0;kn.style.transform=''}};

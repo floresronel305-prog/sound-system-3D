@@ -27,6 +27,8 @@ sound-system-simulator-3d/
 ├── environment.js
 ├── audio.js
 ├── wiring.js
+├── studio.js
+├── controls.js
 ├── actions.js
 ├── rig.js
 ├── save.js
@@ -39,7 +41,7 @@ sound-system-simulator-3d/
 └── README.md
 ```
 
-Scripts are plain (non-module) files that share one global scope, so the load order in `index.html` matters: utils, catalog, state, renderer, models, items, environment, audio, wiring, actions, rig, save, ui, input, main.
+Scripts are plain (non-module) files that share one global scope, so the load order in `index.html` matters: utils, catalog, state, renderer, models, items, environment, audio, wiring, actions, rig, save, ui, input, studio, controls, main.
 
 ## Controls
 
@@ -107,3 +109,8 @@ Progress is saved automatically to `localStorage` (key `ussim3d`).
 ## License
 
 MIT
+
+## Controls update
+
+- You can no longer walk through speakers, amps or racks: you slide along them, and if gear lands on you, you are moved out.
+- Arrow keys also look around. A gamepad works too: left stick move, right stick look, A grab/place, X rotate, Y camera, B cable mode, RB play/stop, Select mixer, Start menu, stick click or RT to run.

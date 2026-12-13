@@ -78,7 +78,7 @@ function spawnBig(){if(items.length&&!confirm('Palitan ang kasalukuyang gear ng 
 const add=(t,n,m,lay,b)=>{const e=CAT.find(c=>c.t===t&&c.m===m&&(!b||c.b===b));for(let i=0;i<n;i++){const it=addItem(e.id,cur,0,0,0);it.paid=0;if(lay){it.sl=lay(i);if(isSub(t))beltify(it)}}};
 add('gen',4,13);add('mixer',1,13);add('dsp',1,13);add('dmx',1,13);add('laptop',1,12);add('cable',1,5);add('conn',1,5);
 add('truss',2,6,i=>[i?6.5:-6.5,1,0]);add('light',12,12,i=>[-5.5+i,-3.2,0]);add('led',2,13,i=>[i?7:-7,4.3,0]);
-add('tn24',16,13,i=>[-4.2+i%8*1.2,0,i/8|0],'Broadway');add('mcv',18,13,i=>[-2.375+i%6*.95,1.5,i/6|0],'Broadway');add('amp',20,2,i=>[-3.15+i%10*.7,4.4,i/10|0],'Broadway');
+add('tn24',16,13,i=>[-4.2+i%8*1.2,0,i/8|0],'Broadway');add('mcv',18,13,i=>[-2.375+i%6*.95,1.5,i/6|0],'Broadway');add('speaker',7,13,i=>[-2.1+i*.7,1.5,3.6818],'Broadway');add('amp',20,2,i=>[-3.6+i%10*.8,4.4,i/10|0],'Broadway');
 arrange();items.forEach(i=>i.m.visible=true);autoWire(true);startEvent();save(true);closeP();msg('Big Battle Rig ready. Buksan ang DJ at pindutin ang Play')}
 Object.assign(SETUPS,{disco:{n:'Mobile Disco',mode:'disco',at:'g',list:[['gen',1,12],['mixer',1,8],['laptop',1,8],['dmx',1,8],['amp',1,2],['speaker',4,9],['sub',2,9],['light',4,8]]},fiesta:{n:'Fiesta Basic',mode:'fiesta',at:'b',list:[['gen',1,11],['mixer',1,6],['laptop',1,6],['amp',1,1],['speaker',2,7],['sub',1,7]]}});
 SETUPS.pro.list.push(['laptop',1,10],['dmx',1,10]);SETUPS.battle.list.push(['laptop',1,10],['dmx',1,10]);
@@ -92,13 +92,20 @@ model=function(it){const e=it.e,t=e.t;if(!['amp','mcv','tn24','speaker'].include
 const [w,h,d]=TY[t].s,z=d/2,M=(geo,m,x,y,zz)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,zz);o.castShadow=true;o.receiveShadow=true;g.add(o);return o},Bx=(a,b,c)=>new THREE.BoxGeometry(a,b,c),Pl=(a,b)=>new THREE.PlaneGeometry(a,b);
 const blk=shared(0x0c0c0e,{roughness:.7,metalness:.3}),wht=shared(0xeeeeee,{roughness:.5}),blu=shared(0x1d6fff,{emissive:0x0a3a99,roughness:.4});
 if(t==='amp'){M(Bx(w,h,d),blk,0,h/2,0);M(Bx(w*1.14,h*1.02,.03),shared(0x101114,{metalness:.6,roughness:.4}),0,h/2,z);const F=z+.02,an=[];
+if(e.b==='Turbulence'){const hd=shared(0x050506,{roughness:.6}),kb=shared(0x141416,{metalness:.4});
+for(const s of[-1,1]){M(Pl(w*.3,h*.34),vent(),s*w*.3,h*.8,F);M(Pl(w*.3,h*.3),vent(),s*w*.3,h*.2,F);M(Bx(.025,h*.6,.045),hd,s*w*.52,h*.5,F+.02);
+const kn=M(new THREE.CylinderGeometry(.032,.036,.03,18),kb,s*w*.12,h*.66,F+.015);kn.rotation.x=PI/2;an.push(c=>kn.rotation.y=2.3-mix.master*4.6);
+const ls=[];for(let i=0;i<6;i++)ls.push(M(Bx(.014,.012,.006),LM.off,s*.03,h*.5+i*.02,F+.004));an.push(c=>{const n=c.on?Math.max(1,Math.round(c.lvl*6)):0;ls.forEach((m,i)=>m.material=i<n?(i<3?LM.g:i<5?LM.y:LM.r):LM.off)})}
+M(Pl(w*.5,h*.1),label('Turbulence'),0,h*.84,F);M(Pl(w*.6,h*.09),label('B-2 SPIRIT BOMBER'),0,h*.34,F);
+M(Bx(.07,.11,.03),wht,0,h*.18,F+.012);const rl=M(Bx(.045,.045,.03),shared(0xd01818),0,h*.18+.022,F+.03);an.push(c=>rl.position.y=h*.18+(c.on?.022:-.022))}
+else{
 for(const s of[-1,1]){M(Pl(w*.3,h*.3),vent(),s*w*.3,h*.78,F);M(Bx(.025,h*.6,.045),shared(0x050506,{roughness:.6}),s*w*.52,h*.5,F+.02);
 const kn=M(new THREE.CylinderGeometry(.022,.025,.025,16),shared(0x141416,{metalness:.4}),s*.05,h*.9,F+.012);kn.rotation.x=PI/2;an.push(c=>kn.rotation.y=2.3-mix.master*4.6);
 const ls=[];for(let i=0;i<6;i++)ls.push(M(Bx(.012,.01,.006),LM.off,s*.012,h*.74+i*.016,F+.004));an.push(c=>{const n=c.on?Math.max(1,Math.round(c.lvl*6)):0;ls.forEach((m,i)=>m.material=i<n?(i<3?LM.g:i<5?LM.y:LM.r):LM.off)});
 M(Pl(.12,.05),volts(),s*.085,h*.55,F);M(Bx(.045,.085,.03),wht,s*.075,h*.3,F+.012);const lv=M(Bx(.03,.035,.03),shared(0x1f4fd1),s*.075,h*.3+.02,F+.03);an.push(c=>lv.position.y=h*.3+(c.on?.02:-.02));
 M(Pl(w*.27,h*.34),dial(),s*w*.34,h*.22,F);const nd=M(Bx(.004,.07,.003).translate(0,.035,0),shared(0xcc1111),s*w*.34,h*.12,F+.004);let v=.85;an.push(c=>{v+=((c.on?.6-c.lvl*1.35:.85)-v)*Math.min(1,c.dt*12);nd.rotation.z=v})}
 M(Pl(w*.26,h*.12),label(e.b||'AMP'),-w*.3,h*.55,F);M(Pl(w*.26,h*.12),label(e.w/1000+'K'),w*.3,h*.55,F);
-it.anim=c=>{for(const f of an)f(c)}}
+}it.anim=c=>{for(const f of an)f(c)}}
 else if(t==='speaker'){M(Bx(w,h,d),blk,0,h/2,0);const F=z+.003,cw=w*.44,ch=h*.44;for(const cx of[-1,1])for(const cy of[0,1]){const x=cx*w*.24,y=h*(.28+cy*.44);M(Pl(cw,ch),shared(0x050506),x,y,F);const hn=M(new THREE.CylinderGeometry(cw*.45,cw*.2,.14,4),shared(0x111114,{roughness:.5}),x,y,z-.06);hn.rotation.x=PI/2;hn.rotation.y=PI/4}
 for(const s of[-1,1])M(Bx(.012,h*.9,.012),blu,s*(w/2-.01),h/2,z);const c=new THREE.Group();c.position.z=c.userData.z=z-.1;g.add(c);c.add(M(new THREE.CircleGeometry(.04,12),shared(0x222226),0,h*.5,0));it.cones.push(c)}
 else{M(Bx(w,h,d),blk,0,h/2,0);const F=z+.002;M(Pl(w*.96,h*.46),new THREE.MeshStandardMaterial({map:stud(),roughness:.8}),0,h*.76,F);M(Pl(w*.96,h*.5),shared(0x030304),0,h*.25,F);
