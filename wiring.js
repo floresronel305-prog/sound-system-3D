@@ -1,3 +1,4 @@
+
 /* wiring & system evaluation */
 const OK={gen:['amp','mixer','light','dsp','led'],mixer:['amp','dsp'],dsp:['amp'],amp:['speaker','sub','mcv','tn24'],mic:['mixer']};
 function link(a,b,quiet){const i=links.findIndex(l=>l.a===a&&l.b===b||l.a===b&&l.b===a);if(i>=0){scene.remove(links[i].ln);links.splice(i,1);dirty=true;msg('Cable removed');return}

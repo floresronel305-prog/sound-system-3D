@@ -16,7 +16,6 @@ sound-system-simulator-3d/
 ├── index.html
 ├── style.css
 ├── manifest.json
-├── sw.js
 ├── icon-192.png
 ├── icon-512.png
 ├── utils.js
@@ -95,11 +94,11 @@ The game is built for landscape. On phones in portrait it shows a rotate prompt.
 
 ## Install as an app
 
-Host over https (GitHub Pages works), open the menu and press **Install app**. When you change files, `sw.js` fetches the new version whenever you are online.
+Host over https (GitHub Pages works), open the menu and press **Install app**. 
 
 ## Brands
 
-Turbulence, Hurricane, Live, Joson, Broadway, DV Audio and JBL. Names belong to their owners; this game is not affiliated with them, and all specs and prices are made-up game values.
+Amplifiers come only from Broadway, Turbulence, Hurricane and Live: 5 models each, from 1,000 W to 50,000 W. Other gear uses Turbulence, Hurricane, Live, Joson, Broadway, DV Audio and JBL. Generators go up to about 60 kW so the biggest amplifiers can run. Names belong to their owners; this game is not affiliated with them, and all specs and prices are made-up game values.
 
 ## Saving
 

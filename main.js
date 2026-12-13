@@ -17,7 +17,7 @@ for(const it of items){if(it.loc!==cur||!it.m.visible)continue;if(it===carry){it
  const a=(it.leds.length||it.glow||it.anim)&&isOn(it);
  if(it.anim){CTX.t=t;CTX.dt=dt;CTX.on=a;CTX.play=playing;CTX.lvl=playing&&S.sig.has(it)?clamp((.2+beat*.8)*(.35+mix.master*.65)*(mix.master>0),0,1):0;it.anim(CTX)}it.leds.forEach(m=>{if(a)m.emissive.set(m.userData.c).convertSRGBToLinear();else m.emissive.copy(BLACK);m.emissiveIntensity=a?1.6+beat*.8:0});
  if(it.glow){const lit=it.e.t==='led'?(S.ok&&links.some(k=>k.b===it)):a,show=lit&&lightsOn&&(playing||it.e.t==='led'),c=col(t/3000+Math.abs(it.x)*.1,.5);it.glow.emissive.copy(show?c:BLACK);it.glow.emissiveIntensity=show?1.4+beat*2.2:0;
-  if(it.beam){it.beam.visible=lit&&lightsOn;if(it.beam.visible){it.beam.material.color.copy(c);it.beam.material.opacity=playing?.1+beat*.14:.06}}}}
+  if(it.beam){it.beam.visible=lit&&lightsOn;if(it.beam.visible){it.beam.material.color.copy(c);it.beam.material.opacity=playing?.2+beat*.28:.1}}}}
 let k=0;if(lightsOn&&S.pw&&S.ok)for(const i of items){if(k>=4)break;if(i.loc===cur&&i.e.t==='light'&&i!==carry&&S.pw(i)){const p=pool[k];p.position.set(i.x,i.y+2,i.z);p.color.copy(col(t/2500+k*.25,.5));p.intensity=playing?1.5+beat*3.5:.7;k++}}for(;k<4;k++)pool[k].intensity=0;
 envUpdate(t,playing&&S.live.length>0,beat);
 for(const l of links){l.ln.visible=l.a.loc===cur;const p=l.ln.geometry.attributes.position.array;p[0]=l.a.x;p[1]=l.a.y+H(l.a)*.6;p[2]=l.a.z;p[3]=l.b.x;p[4]=l.b.y+H(l.b)*.6;p[5]=l.b.z;l.ln.geometry.attributes.position.needsUpdate=true}

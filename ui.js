@@ -1,3 +1,4 @@
+
 /* UI */
 let mt;function msg(t){const m=$('msg');m.textContent=t;m.classList.add('show');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('show'),3500)}
 let navStack=[];
@@ -50,4 +51,4 @@ w.style.display=!ui&&!carry&&items.some(i=>i.loc===cur&&i.e.t==='gen')?'block':'
 /* install the game as an app (needs https, e.g. GitHub Pages) */
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 function installApp(){if(deferred){deferred.prompt();deferred=null;return}alert('To install:\nAndroid (Chrome): tap ⋮ then "Install app" or "Add to Home screen".\niPhone (Safari): tap Share then "Add to Home Screen".\nThe game must be opened from a web address (https), not a local file.')}
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:')Promise.reject().catch(()=>{});

@@ -20,13 +20,13 @@ function buy(id){const e=CAT[id];if(e.lv>level()&&!free()){msg('Requires company
 const shortPower=()=>items.some(i=>i.loc===cur&&i!==carry&&['mixer','dsp','amp','light','led'].includes(i.e.t)&&!links.some(l=>l.b===i&&l.t==='p'));
 /* one tap: buys only what is missing from a working basic system */
 function starterList(){const pick=(t,min)=>CAT.filter(e=>e.t===t&&e.w>=min&&(e.lv<=level()||free())).sort((a,b)=>a.p-b.p)[0];const have=t=>items.filter(i=>t==='sub'?isSub(i.e.t):i.e.t===t).length,out=[];
-for(const [t,n,min] of[['gen',1,2000],['mixer',1,0],['amp',1,1800],['speaker',2,0],['sub',1,0],['light',2,0]])for(let i=have(t);i<n;i++)out.push(pick(t,min));return out.filter(Boolean)}
+for(const [t,n,min] of[['gen',1,2000],['mixer',1,0],['amp',1,1000],['speaker',2,0],['sub',1,0],['light',2,0]])for(let i=have(t);i<n;i++)out.push(pick(t,min));return out.filter(Boolean)}
 function starter(){const l=starterList(),cost=l.reduce((a,e)=>a+price(e),0);if(!l.length){msg('You already have a basic rig');return}if(money<cost){msg('Starter rig needs '+peso(cost));return}l.forEach(deliver);arrange();autoWire(true);save(true);closeP();msg('Starter rig installed. Open Mixer and press Play')}
 function sell(){const it=carry;if(!it)return;const back=Math.round((it.paid===undefined?it.e.p:it.paid)*.7);carry=null;unlink(it);scene.remove(it.m);items.splice(items.indexOf(it),1);money+=back;autoWire(true);save(true);msg('Sold '+it.e.n+' for '+peso(back))}
 
 /* complete setups: [type, how many, model tier 0-13]. Free, wired and ready: just press Play */
-const SETUPS={pro:{n:'Pro setup',mode:'concert',at:'c',list:[['gen',3,13],['mixer',1,13],['dsp',1,13],['mic',2,10],['amp',4,13],['speaker',8,13],['sub',4,13],['truss',2,6],['light',8,10],['led',2,10],['cable',1,5],['conn',1,5],['tool',1,5]]},
-battle:{n:'Battle setup',mode:'battle',at:'e',list:[['gen',4,13],['mixer',1,13],['dsp',1,13],['mic',1,10],['amp',7,13],['tn24',4,13],['mcv',8,13],['speaker',8,13],['truss',2,6],['light',8,12],['led',2,13]]}};
+const SETUPS={pro:{n:'Pro setup',mode:'concert',at:'c',list:[['gen',3,13],['mixer',1,13],['dsp',1,13],['mic',2,10],['amp',4,4],['speaker',8,13],['sub',4,13],['truss',2,6],['light',8,10],['led',2,10],['cable',1,5],['conn',1,5],['tool',1,5]]},
+battle:{n:'Battle setup',mode:'battle',at:'e',list:[['gen',4,13],['mixer',1,13],['dsp',1,13],['mic',1,10],['amp',7,4],['tn24',4,13],['mcv',8,13],['speaker',8,13],['truss',2,6],['light',8,12],['led',2,13]]}};
 function setup(k){const s=SETUPS[k];if(items.length&&!confirm('Load the '+s.n+'? It replaces your current gear.'))return;reset();mode=s.mode;mix.master=.85;lightsOn=true;setScene(s.at);
-let b=0;for(const [t,n,m] of s.list)for(let i=0;i<n;i++){const e=CAT.find(c=>c.t===t&&c.b===BR[b++%BR.length]&&c.m===m);addItem(e.id,cur,0,0,0).paid=0}
+let b=0;for(const [t,n,m] of s.list)for(let i=0;i<n;i++){const bs=t==='amp'?AB:BR,e=CAT.find(c=>c.t===t&&c.b===bs[b++%bs.length]&&c.m===m);if(e)addItem(e.id,cur,0,0,0).paid=0}
 arrange();items.forEach(i=>i.m.visible=true);autoWire(true);startEvent();save(true);closeP();msg(s.n+' is ready. Tap PLAY')}
