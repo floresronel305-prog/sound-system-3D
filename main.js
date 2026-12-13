@@ -4,7 +4,7 @@ function resize(){rd.setPixelRatio(pr);rd.setSize(innerWidth,innerHeight,false);
 addEventListener('resize',resize);
 /* dynamic resolution: trade sharpness for a steady frame rate on slower devices */
 let fc=0,ft=0;function adapt(dt){fc++;ft+=dt;if(ft<2)return;const fps=fc/ft;fc=ft=0;const n=fps<45?Math.max(.7,pr-.15):fps>57?Math.min(maxPR,pr+.1):pr;if(Math.abs(n-pr)>.01){pr=n;resize()}}
-let last=performance.now(),ht=0,et=1,st=0;const C=new THREE.Color(),HD=new THREE.Vector3(),LK=new THREE.Vector3();
+let last=performance.now(),ht=0,et=1,st=0;const C=new THREE.Color(),HD=new THREE.Vector3(),LK=new THREE.Vector3(),HF=new THREE.Vector3(),DWN=new THREE.Vector3(0,-.2,0);
 const col=(h,l)=>C.setHSL(h%1,1,l).convertSRGBToLinear();
 const isOn=it=>{const t=it.e.t;if(t==='gen')return links.some(k=>k.a===it);if(t==='mic')return S.sig.has(it)||links.some(k=>k.a===it&&S.pw&&S.pw(k.b));return!!(S.pw&&S.ok&&S.pw(it))};
 const CTX={t:0,dt:0,on:false,play:false,lvl:0};
@@ -23,7 +23,7 @@ envUpdate(t,playing&&S.live.length>0,beat);
 for(const l of links){l.ln.visible=l.a.loc===cur;if(l.ln.visible)wireUpd(l)}
 if(ev&&!ev.done){const ok=playing&&S.live.length&&S.spl>=ev.spl&&S.spl<=118&&S.spk>=ev.spk&&S.sub>=ev.sub&&S.lt>=ev.lt&&(!ev.lt||lightsOn);ev.t=clamp(ev.t+(ok?dt:-dt*.3),0,ev.hold);if(ev.t>=ev.hold){ev.done=true;const pay=Math.round(ev.pay*(1+S.bonus)*(1+(S.spl-ev.spl)/60));money+=pay;events++;save(true);openP('info');panel('info','Event complete!','',`<p>${ev.n} at ${curLoc.n}<br>Earned <b>${peso(pay)}</b> (accessory bonus ${Math.round(S.bonus*100)}%). Company level ${level()}.</p><div class="g3"><button class="primary" onclick="home()">Return to warehouse</button><button onclick="closeP()">Keep playing</button></div>`)}}
 audioTick();
-pl.position.set(P.x,0,P.z);pl.rotation.y=P.yaw;pl.visible=P.tp&&!playing;HD.set(P.x,1.6,P.z);const d=dirv();if(P.tp){cam.position.copy(HD).addScaledVector(d,-4.2);cam.position.y=Math.max(.4,cam.position.y);cam.lookAt(HD)}else{cam.position.copy(HD);cam.lookAt(LK.copy(HD).add(d))}
+pl.position.set(P.x,0,P.z);pl.rotation.y=P.yaw;pl.visible=P.tp&&!playing;HD.set(P.x,1.6,P.z);const d=dirv();if(P.tp){cam.position.copy(HD).addScaledVector(HF.set(-Math.sin(P.yaw),0,-Math.cos(P.yaw)),-4.2);cam.position.y=2.4;cam.lookAt(LK.copy(cam.position).add(d).add(DWN))}else{cam.position.copy(HD);cam.lookAt(LK.copy(HD).add(d))}
 /* shadows are the costliest pass: refresh them ~15x a second, or right away when gear moves */
 st+=dt;if(moved||st>.066){st=0;rd.shadowMap.needsUpdate=true}
 if(comp)comp.render();else rd.render(scene,cam);ht+=dt;if(ht>.12){ht=0;hud();actions();if(ui==='mix')mixStat()}}

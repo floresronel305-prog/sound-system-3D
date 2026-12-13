@@ -29,6 +29,7 @@ sound-system-simulator-3d/
 ├── wiring.js
 ├── studio.js
 ├── controls.js
+├── gear.js
 ├── actions.js
 ├── rig.js
 ├── save.js
@@ -41,7 +42,7 @@ sound-system-simulator-3d/
 └── README.md
 ```
 
-Scripts are plain (non-module) files that share one global scope, so the load order in `index.html` matters: utils, catalog, state, renderer, models, items, environment, audio, wiring, actions, rig, save, ui, input, studio, controls, main.
+Scripts are plain (non-module) files that share one global scope, so the load order in `index.html` matters: utils, catalog, state, renderer, models, items, environment, audio, wiring, actions, rig, save, ui, input, studio, controls, gear, main.
 
 ## Controls
 
@@ -114,3 +115,10 @@ MIT
 
 - You can no longer walk through speakers, amps or racks: you slide along them, and if gear lands on you, you are moved out.
 - Arrow keys also look around. A gamepad works too: left stick move, right stick look, A grab/place, X rotate, Y camera, B cable mode, RB play/stop, Select mixer, Start menu, stick click or RT to run.
+
+## Speakers, wiring, processors, mixers
+
+- The only speakers sold and used in setups are the **MCV Box** (black bass bin, silver corners) and the **Bullet Box** (colored horn + bullet). Older saves that contain other cabinets still load.
+- Every device has a labeled rear panel (green IN, orange OUT, blue AC). Cables plug OUT of the source and IN to the target with a visible plug. When a device has more cables than jacks, they share a jack (like a splitter).
+- DSP racks use a 1U speaker-management layout (LCD, in/out meters, mute buttons). Mixers use a digital-console layout (channel faders, screen, main fader that follows Master). The shop also lists dbx DriveRack PA2, Behringer DCX2496 Crossover, Behringer X32 and X32 Compact (game prices are made up).
+- Third-person camera: looking at the sky no longer drops the camera under the floor.

@@ -78,9 +78,9 @@ function spawnBig(){if(items.length&&!confirm('Palitan ang kasalukuyang gear ng 
 const add=(t,n,m,lay,b)=>{const e=CAT.find(c=>c.t===t&&c.m===m&&(!b||c.b===b));for(let i=0;i<n;i++){const it=addItem(e.id,cur,0,0,0);it.paid=0;if(lay){it.sl=lay(i);if(isSub(t))beltify(it)}}};
 add('gen',4,13);add('mixer',1,13);add('dsp',1,13);add('dmx',1,13);add('laptop',1,12);add('cable',1,5);add('conn',1,5);
 add('truss',2,6,i=>[i?6.5:-6.5,1,0]);add('light',12,12,i=>[-5.5+i,-3.2,0]);add('led',2,13,i=>[i?7:-7,4.3,0]);
-add('tn24',16,13,i=>[-4.2+i%8*1.2,0,i/8|0],'Broadway');add('mcv',18,13,i=>[-2.375+i%6*.95,1.5,i/6|0],'Broadway');add('speaker',7,13,i=>[-2.1+i*.7,1.5,3.6818],'Broadway');add('amp',20,2,i=>[-3.6+i%10*.8,4.4,i/10|0],'Broadway');
+add('mcv',16,13,i=>[-3.325+i%8*.95,0,i/8|0],'Broadway');add('mcv',18,13,i=>[-2.375+i%6*.95,1.5,i/6|0],'Broadway');add('speaker',8,13,i=>[-2.1+i*.6,1.5,3*TY.mcv.s[1]/TY.speaker.s[1]],'Broadway');add('amp',20,2,i=>[-3.6+i%10*.8,4.4,i/10|0],'Broadway');
 arrange();items.forEach(i=>i.m.visible=true);autoWire(true);startEvent();save(true);closeP();msg('Big Battle Rig ready. Buksan ang DJ at pindutin ang Play')}
-Object.assign(SETUPS,{disco:{n:'Mobile Disco',mode:'disco',at:'g',list:[['gen',1,12],['mixer',1,8],['laptop',1,8],['dmx',1,8],['amp',1,2],['speaker',4,9],['sub',2,9],['light',4,8]]},fiesta:{n:'Fiesta Basic',mode:'fiesta',at:'b',list:[['gen',1,11],['mixer',1,6],['laptop',1,6],['amp',1,1],['speaker',2,7],['sub',1,7]]}});
+Object.assign(SETUPS,{disco:{n:'Mobile Disco',mode:'disco',at:'g',list:[['gen',1,12],['mixer',1,8],['laptop',1,8],['dmx',1,8],['amp',1,2],['speaker',4,9],['mcv',2,9],['light',4,8]]},fiesta:{n:'Fiesta Basic',mode:'fiesta',at:'b',list:[['gen',1,11],['mixer',1,6],['laptop',1,6],['amp',1,1],['speaker',2,7],['mcv',1,7]]}});
 SETUPS.pro.list.push(['laptop',1,10],['dmx',1,10]);SETUPS.battle.list.push(['laptop',1,10],['dmx',1,10]);
 RENDER.spawn=spawnRender;RENDER.dj=djRender;
 const _mr=mixRender;mixRender=function(){_mr();const b=$('mix').querySelector('.body');if(b)b.insertAdjacentHTML('beforeend','<button class="primary wide" onclick="openP(\'dj\')">💻 Virtual DJ + Processors + DMX</button><button class="wide" onclick="allowMusic()">🎵 Allow music access (buong folder)</button>')};
@@ -111,5 +111,5 @@ for(const s of[-1,1])M(Bx(.012,h*.9,.012),blu,s*(w/2-.01),h/2,z);const c=new THR
 else{M(Bx(w,h,d),blk,0,h/2,0);const F=z+.002;M(Pl(w*.96,h*.46),new THREE.MeshStandardMaterial({map:stud(),roughness:.8}),0,h*.76,F);M(Pl(w*.96,h*.5),shared(0x030304),0,h*.25,F);
 for(const x of[-.23,.23])M(Bx(.03,h*.5,.3),blk,w*x,h*.25,z-.15);M(Bx(w*.96,.03,.3),blk,0,h*.25,z-.15);
 const c=new THREE.Group();c.position.z=c.userData.z=z-.35;g.add(c);const cn=M(new THREE.CylinderGeometry(w*.28,w*.1,.12,20,1,true),shared(0x1b1b20,{side:THREE.DoubleSide}),0,h*.25,0);g.remove(cn);cn.position.set(0,h*.25,0);cn.rotation.x=PI/2;c.add(cn);it.cones.push(c);
-for(const x of[-1,1])for(const y of[0,1])M(Bx(.07,.07,.07),wht,x*w/2,y*h,z)}
+for(const x of[-1,1])for(const y of[0,1])M(Bx(.07,.07,.07),shared(0xc9ced6,{metalness:.85,roughness:.3}),x*w/2,y*h,z)}
 g.userData.it=it;return g};
