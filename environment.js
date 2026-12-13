@@ -1,13 +1,6 @@
-/* environment: warehouse, event hall, outdoor plaza, arena, sky, truck, stage, crowd */
+/* environment: warehouse, event hall, outdoor plaza, arena, sky, stage, crowd */
 const DUM=new THREE.Object3D();
-let env=null,truckG=null,B={x:20,z:16},ledMat=null,crowd=null,sbeams=[];
-function mkTruck(){const g=new THREE.Group(),A=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o},BX=THREE.BoxGeometry,PL=THREE.PlaneGeometry;
-const paint=Mt(0xf5f5f2,{metalness:.35,roughness:.3}),red=Mt(0xc4182c,{metalness:.4,roughness:.3}),blk=Mt(0x111113,{roughness:.8}),steel=Mt(0xc4c8d0,{metalness:1,roughness:.3}),glass=Mt(0x1c2a3a,{metalness:1,roughness:.05,transparent:true,opacity:.75}),band=Mt(0x1b3d8f,{metalness:.3,roughness:.4});
-A(new BX(3,.25,8),blk,0,.8,0);A(rb(3.2,2.9,5.7,.08),paint,0,2.35,1.15);A(rb(2.9,2.1,2.3,.15),red,0,1.95,-2.9);A(new PL(2.5,.9),glass,0,2.5,-4.06).rotation.y=PI;
-for(const s of[-1,1]){A(new BX(.02,1,5.2),band,s*1.605,2.2,1.2);A(new PL(4.6,1.15),label('Ultimate Sound System'),s*1.62,2.2,1.2).rotation.y=s*PI/2;A(new THREE.CircleGeometry(.12,12),Mt(0xffffee,{emissive:0xffffcc,emissiveIntensity:2.5}),s*1.05,1.3,-4.06).rotation.y=PI;A(new THREE.CircleGeometry(.1,10),Mt(0xff2222,{emissive:0xff0000,emissiveIntensity:2}),s*1.4,1.2,4.01)}
-A(new BX(3.1,.3,.25),steel,0,.7,-4.1);A(new PL(2.7,2.4),blk,0,2.3,4.006);A(new BX(2.6,.06,1.84),Mt(0x555a60,{metalness:.8,roughness:.4}),0,.45,4.8).rotation.x=.51;
-for(const z of[-2.9,.3,1.5])for(const s of[-1,1]){A(new THREE.CylinderGeometry(.55,.55,.38,24),Mt(0x0e0e0e,{roughness:.9}),s*1.45,.55,z).rotation.z=PI/2;A(new THREE.CylinderGeometry(.3,.3,.4,16),steel,s*1.45,.55,z).rotation.z=PI/2}
-return g}
+let env=null,B={x:20,z:16},ledMat=null,crowd=null,sbeams=[];
 function build(l){if(env){env.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){if(m.map&&m.map.userData.own)m.map.dispose();m.dispose()}});scene.remove(env)}env=new THREE.Group();scene.add(env);crowd=null;sbeams=[];ledMat=null;
 const ind=l.k==='wh'||l.k==='hall',night=!!l.night,ZD=l.k==='wh'?18:28,E=(g,m,x,y,z,c)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=c!==false;o.receiveShadow=true;env.add(o);return o},bx=(w,h,d,m,x,y,z,c)=>E(new THREE.BoxGeometry(w,h,d),m,x,y,z,c);
 const steel=Mt(0xc4c8d0,{metalness:1,roughness:.3}),blk=Mt(0x141416,{metalness:.4,roughness:.5});
@@ -25,8 +18,7 @@ for(let i=-3;i<=3;i++){bx(.35,.5,2*ZD,steel,i*6,8.7,0,false);bx(1,.05,2*ZD-6,Mt(
 for(let i=0;i<6;i++){const x=i%2?9:-9,z=-12+Math.floor(i/2)*12;E(new THREE.ConeGeometry(.5,.35,16,1,true),blk,x,7.8,z,false);E(new THREE.SphereGeometry(.13,10,8),Mt(0xffffff,{emissive:0xfff2dd,emissiveIntensity:3.5}),x,7.7,z,false)}}
 if(l.k==='wh'){const org=Mt(0xe0661a,{metalness:.5,roughness:.5}),blu=Mt(0x2457b3,{metalness:.5,roughness:.5}),card=Mt(0xb58a52,{roughness:.9}),wd=SM('wood',1,1,0xffffff,{roughness:.8});
 for(let i=0;i<5;i++){const z=-12+i*2.4;for(const s of[-1,1])bx(.08,4,.08,org,-20.3,2,z+s*1.15);for(let y=0;y<3;y++){bx(.9,.1,2.4,blu,-20.3,1.2+y*1.2,z);for(let k=0;k<2;k++)bx(.5+R()*.3,.5+R()*.3,.7,card,-20.2,1.65+y*1.2,z-.5+k)}}
-for(let i=0;i<4;i++){const x=15+(i%2)*2,z=4+Math.floor(i/2)*3;for(let k=-1;k<=1;k++)bx(1.2,.12,.1,wd,x,.06,z+k*.4);bx(1.2,.04,1,wd,x,.14,z);bx(1,.8,.8,card,x,.56,z);if(i%2)bx(.9,.7,.7,card,x,1.31,z)}
-E(new THREE.PlaneGeometry(8,3),Mt(0xffffff,{map:TS('hazard',4,1.5),roughness:.7}),0,.012,-6.5,false).rotation.x=-PI/2}
+for(let i=0;i<4;i++){const x=15+(i%2)*2,z=4+Math.floor(i/2)*3;for(let k=-1;k<=1;k++)bx(1.2,.12,.1,wd,x,.06,z+k*.4);bx(1.2,.04,1,wd,x,.14,z);bx(1,.8,.8,card,x,.56,z);if(i%2)bx(.9,.7,.7,card,x,1.31,z)}}
 else{const wood=SM('wood',3,2,0xffffff,{roughness:.6,bumpScale:.5});bx(14,.6,8,wood,0,.3,18);ledMat=Mt(0xffffff,{emissive:0x000000,emissiveMap:TS('led',24,10),map:TS('led',24,10),roughness:.4});E(new THREE.PlaneGeometry(12,5),ledMat,0,3.6,22.1,false);bx(12.4,5.4,.3,blk,0,3.6,22.3);
 for(const s of[-1,1])E(new THREE.CylinderGeometry(.12,.12,7),steel,s*6.8,3.5,21.5);E(new THREE.CylinderGeometry(.12,.12,14),steel,0,6.5,21.5).rotation.z=PI/2;E(new THREE.CylinderGeometry(.12,.12,14),steel,0,6.5,17).rotation.z=PI/2;
 const bg=new THREE.CylinderGeometry(.05,1.6,11,20,1,true).translate(0,-5.5,0);for(let i=0;i<6;i++){const x=-5.5+i*2.2;E(new THREE.CylinderGeometry(.15,.18,.3,12),blk,x,6.3,17);const m=new THREE.Mesh(bg,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.position.set(x,6.3,17);m.visible=false;env.add(m);sbeams.push({m,ph:i})}
@@ -38,8 +30,8 @@ for(let i=0;i<14;i++){const a=i/14*6.28,r=34+R()*10,x=Math.cos(a)*r,z=Math.sin(a
 for(const [x,z] of[[-24,8],[24,8],[-24,-14],[24,-14]]){E(new THREE.CylinderGeometry(.1,.14,9),steel,x,4.5,z);bx(.8,.2,.5,Mt(0xffffff,{emissive:0xfff2cc,emissiveIntensity:night?4:1}),x,9,z,false)}
 if(l.k==='out')for(let k=0;k<2;k++){const z=8+k*0,y0=8.5;for(let i=0;i<22;i++){const u=i/21,x=-24+u*48,y=y0-2.2*(1-Math.pow(2*u-1,2));const f=E(new THREE.CircleGeometry(.3,3),Mt(new THREE.Color().setHSL(R(),.8,.5).getHex(),{roughness:.8,side:THREE.DoubleSide}),x,y-.2,z,false);f.rotation.z=PI/2}}
 if(l.k==='arena'){for(let t=0;t<4;t++){bx(3,.5+t*.6,34,Mt(0x777b82,{roughness:.8}),-28-t*3,(.5+t*.6)/2,0);bx(3,.5+t*.6,34,Mt(0x777b82,{roughness:.8}),28+t*3,(.5+t*.6)/2,0)}for(const [x,z] of[[-33,-26],[33,-26],[-33,26],[33,26]]){E(new THREE.CylinderGeometry(.2,.3,14),steel,x,7,z);bx(3,1.6,.2,Mt(0xffffff,{emissive:0xffffff,emissiveIntensity:3.5}),x,14,z,false)}}}
-truckG=mkTruck();truckG.position.set(0,0,-13);env.add(truckG)}
+}
 function envUpdate(t,on,b){if(ledMat){ledMat.emissive.copy(on?hsl((t/2500)%1,1,.5):BLACK);ledMat.emissiveIntensity=on?1.6+b*1.5:0}
 if(crowd){crowd.visible=on;if(on){const d=DUM,bm=crowd.children[0],hm=crowd.children[1];crowd.userData.p.forEach((p,i)=>{const y=Math.abs(Math.sin(t*.007+p.ph))*(.12+b*.2);d.position.set(p.x,.6*p.s+y,p.z);d.scale.set(1,p.s,1);d.updateMatrix();bm.setMatrixAt(i,d.matrix);d.position.set(p.x,1.2*p.s+.17+y,p.z);d.scale.set(1,1,1);d.updateMatrix();hm.setMatrixAt(i,d.matrix)});bm.instanceMatrix.needsUpdate=hm.instanceMatrix.needsUpdate=true}}
 sbeams.forEach(s=>{const v=on&&lightsOn;s.m.visible=v;if(v){s.m.rotation.x=.45+.3*Math.sin(t*.0012+s.ph);s.m.rotation.z=.5*Math.sin(t*.0009+s.ph*2);s.m.material.color.copy(hsl((t/4000+s.ph/6)%1,1,.5));s.m.material.opacity=.1+b*.1}})}
-function setScene(id){const l=LOC.find(x=>x.id===id);curLoc=l;cur=id==='wh'?'wh':'v';build(l);items.forEach(i=>i.m.visible=i.loc===cur);links.forEach(k=>k.ln.visible=k.a.loc===cur);dirty=true;P.x=0;P.z=cur==='wh'?4:-4;P.yaw=0;P.pitch=0}
+function setScene(id){const l=LOC.find(x=>x.id===id);curLoc=l;cur=id==='wh'?'wh':'v';build(l);items.forEach(i=>i.m.visible=i.loc===cur);links.forEach(k=>k.ln.visible=k.a.loc===cur);dirty=true;P.x=0;P.z=cur==='wh'?3:9;P.yaw=cur==='wh'?0:PI;P.pitch=0}

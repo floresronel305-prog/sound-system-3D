@@ -1,6 +1,6 @@
 # Ultimate Sound System Simulator 3D
 
-A browser-based 3D game about running a Philippine sound system company. Buy gear, load the truck, drive to events around Passi City and Iloilo, wire the rig, play music and earn money.
+A browser-based 3D game about running a Philippine sound system company. Buy gear (placed and wired automatically), travel to events around Passi City and Iloilo, play music and earn money.
 
 Built with [Three.js](https://threejs.org/) r128 (loaded from cdnjs) and the Web Audio API. No build step, no npm.
 
@@ -29,6 +29,7 @@ sound-system-simulator-3d/
 ├── audio.js
 ├── wiring.js
 ├── actions.js
+├── rig.js
 ├── save.js
 ├── ui.js
 ├── input.js
@@ -39,7 +40,7 @@ sound-system-simulator-3d/
 └── README.md
 ```
 
-Scripts are plain (non-module) files that share one global scope, so the load order in `index.html` matters: utils, catalog, state, renderer, models, items, environment, audio, wiring, actions, save, ui, input, main.
+Scripts are plain (non-module) files that share one global scope, so the load order in `index.html` matters: utils, catalog, state, renderer, models, items, environment, audio, wiring, actions, rig, save, ui, input, main.
 
 ## Controls
 
@@ -57,13 +58,14 @@ Scripts are plain (non-module) files that share one global scope, so the load or
 
 ## How to play
 
-1. Open the shop (B) and buy equipment. It appears on the warehouse floor.
-2. Pick it up (E) and place it in the yellow zone to load the truck.
-3. Press T and pick a destination. Gear unloads beside the truck.
-4. Place equipment. Items stack and snap to a grid. Stage decks raise gear.
-5. Press C for cable mode. Generator to mixer, amps and lights = power. Mixer to amp to speakers and subs = signal.
-6. Press M, press Play, raise the master volume, and hold the target dB to get paid.
-7. Return to the warehouse to autosave, upgrade and take bigger jobs.
+1. Open the Shop (B) and tap **Starter rig**, or buy single items. Each one is placed and wired at once.
+2. Open Venues (T) and pick a place. All your gear arrives already set up.
+3. Open the Mixer (M), press Play and hold the target dB to get paid. The hint in the top-left says what is missing.
+4. Pick up (E) and put down gear to move it, or sell it for 70% while carrying it. Cable mode (C) is there for manual wiring.
+
+**Pro setup** and **Battle setup** (menu or Shop) load a complete, wired system at a venue: just tap Play. The Battle setup uses MCV and TN24 bass boxes. **Unlock all** (menu) is on by default: every item is free with no level lock.
+
+Progress saves automatically and loads when you open the game.
 
 ## Modes
 
@@ -77,7 +79,7 @@ Edit `catalog.js` or push entries at runtime:
 CAT.push({id: CAT.length, t: 'speaker', n: 'My Custom Speaker 500', p: 25000, w: 1500, lv: 1});
 ```
 
-Types: `speaker, sub, amp, mixer, light, gen, dsp, mic, cable, conn, truss, stage, led, tool`. Add new locations in `LOC` and new event rules in `REQ` (same file).
+Types: `speaker, sub, amp, mixer, light, gen, dsp, mic, cable, conn, truss, stage, led, tool, mcv, tn24`. Add new locations in `LOC` and new event rules in `REQ` (same file).
 
 ## Graphics
 
@@ -101,7 +103,7 @@ Turbulence, Hurricane, Live, Joson, Broadway, DV Audio and JBL. Names belong to 
 
 ## Saving
 
-Progress is saved to `localStorage` (key `ussim3d`) when you return to the warehouse or press Save.
+Progress is saved automatically to `localStorage` (key `ussim3d`).
 
 ## License
 

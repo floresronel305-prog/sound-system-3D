@@ -5,9 +5,9 @@ function applyEQ(){if(AC){bas.gain.value=mix.bass;tre.gain.value=mix.treb}}
 function osc(ty,f,t,d,g,f2){const o=AC.createOscillator(),v=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(bas);o.start(t);o.stop(t+d+.02)}
 function noise(t,d,g,hp){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=hp;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(v);v.connect(bas);s.start(t,R()*.5);s.stop(t+d)}
 function sched(t,s){if(s%4===0){osc('sine',160,t,.25,1,42);kicks.push(t)}if(s%8===4)noise(t,.16,.5,1500);if(s%2===1)noise(t,.05,.18,7000);if(s%2===0||s%8===7)osc('sawtooth',NOTES[(s>>1)%8]*(s&16?1.19:1),t,.2,.35);if(s%16===6||s%16===11||s%16===14)osc('square',440*Math.pow(2,[0,3,7,10][(s>>2)%4]/12),t,.12,.08)}
-let beat=0;function audioTick(){if(!AC)return;if(playing&&tIdx<0){if(nextT<AC.currentTime-.05)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.12){sched(nextT,step);step=(step+1)%32;nextT+=60/bpm/4}}
+let beat=0,micT=0;function audioTick(){if(!AC)return;if(playing&&tIdx<0){if(nextT<AC.currentTime-.05)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.12){sched(nextT,step);step=(step+1)%32;nextT+=60/bpm/4}}
 while(kicks.length&&kicks[0]<=AC.currentTime)lastK=kicks.shift();beat=!playing?0:tIdx>=0?userBeat():Math.exp(-(AC.currentTime-lastK)*7);
-let g=0;if(playing&&S.live.length){let dm=1e9;S.live.forEach(l=>dm=Math.min(dm,Math.hypot(l.s.x-P.x,l.s.z-P.z)));g=mix.master*clamp((S.spl-60)/50,.05,1)*clamp(1-dm/70,.2,1)}mst.gain.setTargetAtTime(g,AC.currentTime,.08)}
+let g=0;if(playing&&S.live.length){let dm=1e9;S.live.forEach(l=>dm=Math.min(dm,Math.hypot(l.s.x-P.x,l.s.z-P.z)));g=mix.master*clamp((S.spl-60)/50,.05,1)*clamp(1-dm/70,.2,1)}if(AC.currentTime<micT)g=mix.master;mst.gain.setTargetAtTime(g,AC.currentTime,.08)}
 function togPlay(){aInit();playing=!playing;if(playing)startSrc();else el.pause();mixRender()}
 
 /* User music: upload MP3/WAV/OGG/M4A files (kept for this session) */
