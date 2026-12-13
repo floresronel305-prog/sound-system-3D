@@ -86,7 +86,7 @@ Physically based rendering with procedural textures (concrete, wood, grass, brus
 
 ## Your own music
 
-Open the Mixer (M), press **+ Add your music**, and pick MP3, WAV, OGG or M4A files from your phone or PC. Choose **Play this** on a track. Your music goes through the in-game speakers, amps, bass and treble, and the speaker cones, lights and crowd react to its bass. Tracks play one after another. Uploaded music is not saved between sessions, so add it again after reloading. The built-in beats are still available as a fallback.
+Open the Mixer (M), press **+ Add your music**, and pick MP3, WAV, OGG or M4A files from your phone or PC. Choose **Play this** on a track. Your music goes through the in-game speakers, amps, bass and treble, and the speaker cones, lights and crowd react to its bass. Tracks play one after another. Your music is saved on your phone or PC (in the browser's IndexedDB), so it is still there after reloading. Use the ✕ button next to a track to remove it. The built-in beats are still available as a fallback.
 
 ## Landscape mode
 
