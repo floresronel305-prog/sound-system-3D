@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ultimate Sound System Simulator 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas><div id="hud"></div><div id="cross"></div><div id="msg"></div>
+<div id="bar"><button onclick="openP('shop')">Shop (B)</button><button onclick="openP('mix')">Mixer (M)</button><button onclick="openP('trav')">Truck (T)</button><button id="cb" onclick="togCable()">Cable (C)</button><button onclick="openP('menu')">Menu (P)</button></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="tb"><button data-k="e">E</button><button data-k="r">Rot</button><button data-k="v">Cam</button><button data-k="s">Run</button></div>
+<div class="pn" id="menu"></div><div class="pn" id="shop"></div><div class="pn" id="mix"></div><div class="pn" id="trav"></div><div class="pn" id="info"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="utils.js"></script>
+<script src="catalog.js"></script>
+<script src="state.js"></script>
+<script src="renderer.js"></script>
+<script src="models.js"></script>
+<script src="items.js"></script>
+<script src="environment.js"></script>
+<script src="audio.js"></script>
+<script src="wiring.js"></script>
+<script src="actions.js"></script>
+<script src="save.js"></script>
+<script src="ui.js"></script>
+<script src="input.js"></script>
+<script src="main.js"></script></body></html>

@@ -1,0 +1,4 @@
+/* save / load */
+function save(q){if(cur!=='wh'){msg('Return to the warehouse to save');return}try{localStorage.setItem('ussim3d',JSON.stringify({money,events,mode,items:items.map(i=>[i.e.id,i.loc,i.x,i.z,i.ry])}));if(!q)msg('Game saved')}catch(e){msg('Saving unavailable here')}}
+function load(){let d;try{d=JSON.parse(localStorage.getItem('ussim3d'))}catch(e){}if(!d){msg('No saved game found');return false}items.forEach(i=>scene.remove(i.m));items=[];links.forEach(k=>scene.remove(k.ln));links=[];money=d.money;events=d.events;mode=d.mode;setScene('wh');d.items.forEach(a=>addItem(a[0],a[1],a[2],a[3],a[4]));closeP();msg('Game loaded');return true}
+function newGame(){items.forEach(i=>scene.remove(i.m));items=[];links.forEach(k=>scene.remove(k.ln));links=[];money=150000;events=0;carry=null;playing=false;setScene('wh');closeP();msg('New game started. Open the shop (B) to buy equipment')}

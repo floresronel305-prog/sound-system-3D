@@ -1,0 +1,18 @@
+:root{--bg:#0b0d14;--fg:#eaf0ff;--ac:#ff3d81;--pn:rgba(14,18,30,.95);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;background:rgba(0,0,0,.55);padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.5;max-width:60vw}
+#cross{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border:2px solid #fff;border-radius:50%;opacity:.7;pointer-events:none}
+#msg{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(0,0,0,.75);padding:8px 14px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:80vw}
+#bar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;flex-direction:column;gap:6px}
+button{background:#232a40;color:var(--fg);border:1px solid #3a4468;border-radius:8px;padding:8px 12px;font:inherit}
+button:active{background:var(--ac)}
+.pn{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pn);border:1px solid #3a4468;border-radius:12px;padding:14px;width:min(560px,92vw);max-height:84vh;overflow:auto}
+.pn h2{margin:0 0 8px;color:var(--ac)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #222a40;font-size:12px}
+.pn input,.pn select{background:#151a2b;color:var(--fg);border:1px solid #3a4468;border-radius:6px;padding:6px;font:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#joy,#tb{display:none;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#joy{left:18px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.4)}
+#tb{right:10px;grid-template-columns:repeat(2,58px);gap:6px}
+#tb button{padding:12px 0}
