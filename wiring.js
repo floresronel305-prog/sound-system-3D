@@ -1,9 +1,9 @@
 
 /* wiring & system evaluation */
-const OK={gen:['amp','mixer','light','dsp','led'],mixer:['amp','dsp'],dsp:['amp'],amp:['speaker','sub','mcv','tn24'],mic:['mixer']};
+const OK={gen:['amp','mixer','light','dsp','led','laptop','dmx'],mixer:['amp','dsp'],dsp:['amp'],amp:['speaker','sub','mcv','tn24'],mic:['mixer'],laptop:['mixer'],dmx:['light']};
 function link(a,b,quiet){const i=links.findIndex(l=>l.a===a&&l.b===b||l.a===b&&l.b===a);if(i>=0){scene.remove(links[i].ln);links.splice(i,1);dirty=true;msg('Cable removed');return}
 if(!(OK[a.e.t]||[]).includes(b.e.t)){if((OK[b.e.t]||[]).includes(a.e.t)){const x=a;a=b;b=x}else{msg('Invalid connection: '+TY[a.e.t].n+' to '+TY[b.e.t].n);return}}
-const t=a.e.t==='gen'?'p':'s',ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:t==='p'?0xff4444:0x44ddff}));ln.frustumCulled=false;scene.add(ln);links.push({a,b,t,ln});dirty=true;if(!quiet)msg(t==='p'?'Power cable connected':'Signal cable connected')}
+const t=a.e.t==='gen'?'p':'s',ln=mkWire(t);ln.frustumCulled=false;scene.add(ln);links.push({a,b,t,ln});dirty=true;if(!quiet)msg(t==='p'?'Power cable connected':'Signal cable connected')}
 const watts=i=>{const t=i.e.t;return t==='amp'?i.e.w*.5:t==='light'||t==='led'?i.e.w*.4:t==='mixer'?80:t==='dsp'?60:20};
 function unlink(it){dirty=true;links=links.filter(l=>{if(l.a===it||l.b===it){scene.remove(l.ln);return false}return true})}
 function evalSys(){const its=items.filter(i=>i.loc===cur&&i!==carry),L=links.filter(l=>l.a.loc===cur),pw=new Set();let cap=0,draw=0;its.forEach(i=>{if(i.e.t==='gen')cap+=i.e.w});L.forEach(l=>{if(l.t==='p')pw.add(l.b)});
@@ -21,10 +21,10 @@ links=links.filter(l=>{if(l.a.loc!==cur)return true;scene.remove(l.ln);return fa
 const join=(a,b)=>link(a,b,true),has=(i,t)=>links.some(l=>l.b===i&&l.t===t);
 let left=gens.reduce((s,g)=>s+g.e.w,0),g=0;
 /* mixer and dsp first, then amplifiers from small to big, then lights and LED walls */
-const want=[...of('mixer'),...of('dsp'),...of('amp').sort((a,b)=>a.e.w-b.e.w),...of('light'),...of('led')];
+const want=[...of('mixer'),...of('dsp'),...of('amp').sort((a,b)=>a.e.w-b.e.w),...of('laptop'),...of('dmx'),...of('light'),...of('led')];
 for(const i of want)if(watts(i)<=left){left-=watts(i);join(gens[g++%gens.length],i)}
 const mx=of('mixer').find(m=>has(m,'p')),dsp=of('dsp').find(d=>has(d,'p')),amps=of('amp').filter(a=>has(a,'p'));
-if(mx){if(dsp)join(mx,dsp);amps.forEach(a=>join(dsp||mx,a));of('mic').forEach(m=>join(m,mx))}
+if(mx){if(dsp)join(mx,dsp);amps.forEach(a=>join(dsp||mx,a));of('mic').forEach(m=>join(m,mx));of('laptop').filter(l=>has(l,'p')).forEach(l=>join(l,mx))}
 const n=new Map(amps.map(a=>[a,0]));
 if(amps.length)for(const s of of('speaker','sub','mcv','tn24').sort((a,b)=>b.e.w-a.e.w)){const a=amps.reduce((x,y)=>y.e.w/(n.get(y)+1)>x.e.w/(n.get(x)+1)?y:x);n.set(a,n.get(a)+1);join(a,s)}
-dirty=true;if(!quiet){const need=['gen','mixer','amp','speaker'].filter(t=>!of(t).length).map(t=>TY[t].n);msg(need.length?'Still missing: '+need.join(', '):shortPower()?'Generator too small: add a bigger one':'All cables installed ('+links.length+')')}}
+of('dmx').filter(d=>has(d,'p')).forEach(d=>of('light').filter(l=>has(l,'p')).forEach(l=>join(d,l)));dirty=true;if(!quiet){const need=['gen','mixer','amp','speaker'].filter(t=>!of(t).length).map(t=>TY[t].n);msg(need.length?'Still missing: '+need.join(', '):shortPower()?'Generator too small: add a bigger one':'All cables installed ('+links.length+')')}}

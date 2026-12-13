@@ -16,14 +16,14 @@ for(const it of items){if(it.loc!==cur||!it.m.visible)continue;if(it===carry){it
  it.m.position.set(it.x,it.y,it.z);it.m.rotation.y=it.ry*PI/2;const live=it.cones.length&&S.live.some(l=>l.s===it);it.cones.forEach(c=>c.position.z=c.userData.z+(live&&playing?beat*.06:0));
  const a=(it.leds.length||it.glow||it.anim)&&isOn(it);
  if(it.anim){CTX.t=t;CTX.dt=dt;CTX.on=a;CTX.play=playing;CTX.lvl=playing&&S.sig.has(it)?clamp((.2+beat*.8)*(.35+mix.master*.65)*(mix.master>0),0,1):0;it.anim(CTX)}it.leds.forEach(m=>{if(a)m.emissive.set(m.userData.c).convertSRGBToLinear();else m.emissive.copy(BLACK);m.emissiveIntensity=a?1.6+beat*.8:0});
- if(it.glow){const lit=it.e.t==='led'?(S.ok&&links.some(k=>k.b===it)):a,show=lit&&lightsOn&&(playing||it.e.t==='led'),c=col(t/3000+Math.abs(it.x)*.1,.5);it.glow.emissive.copy(show?c:BLACK);it.glow.emissiveIntensity=show?1.4+beat*2.2:0;
+ if(it.glow){const lit=it.e.t==='led'?(S.ok&&links.some(k=>k.b===it)):a,show=lit&&lightsOn&&(playing||it.e.t==='led'),c=it.e.t==='light'?lcol(it,t):col(t/3000+Math.abs(it.x)*.1,.5);it.glow.emissive.copy(show?c:BLACK);it.glow.emissiveIntensity=show?1.4+beat*2.2:0;
   if(it.beam){it.beam.visible=lit&&lightsOn;if(it.beam.visible){it.beam.material.color.copy(c);it.beam.material.opacity=playing?.2+beat*.28:.1}}}}
-let k=0;if(lightsOn&&S.pw&&S.ok)for(const i of items){if(k>=4)break;if(i.loc===cur&&i.e.t==='light'&&i!==carry&&S.pw(i)){const p=pool[k];p.position.set(i.x,i.y+2,i.z);p.color.copy(col(t/2500+k*.25,.5));p.intensity=playing?1.5+beat*3.5:.7;k++}}for(;k<4;k++)pool[k].intensity=0;
+let k=0;if(lightsOn&&S.pw&&S.ok)for(const i of items){if(k>=4)break;if(i.loc===cur&&i.e.t==='light'&&i!==carry&&S.pw(i)){const p=pool[k];p.position.set(i.x,i.y+2,i.z);p.color.copy(lcol(i,t));p.intensity=playing?1.5+beat*3.5:.7;k++}}for(;k<4;k++)pool[k].intensity=0;
 envUpdate(t,playing&&S.live.length>0,beat);
-for(const l of links){l.ln.visible=l.a.loc===cur;const p=l.ln.geometry.attributes.position.array;p[0]=l.a.x;p[1]=l.a.y+H(l.a)*.6;p[2]=l.a.z;p[3]=l.b.x;p[4]=l.b.y+H(l.b)*.6;p[5]=l.b.z;l.ln.geometry.attributes.position.needsUpdate=true}
+for(const l of links){l.ln.visible=l.a.loc===cur;if(l.ln.visible)wireUpd(l)}
 if(ev&&!ev.done){const ok=playing&&S.live.length&&S.spl>=ev.spl&&S.spl<=118&&S.spk>=ev.spk&&S.sub>=ev.sub&&S.lt>=ev.lt&&(!ev.lt||lightsOn);ev.t=clamp(ev.t+(ok?dt:-dt*.3),0,ev.hold);if(ev.t>=ev.hold){ev.done=true;const pay=Math.round(ev.pay*(1+S.bonus)*(1+(S.spl-ev.spl)/60));money+=pay;events++;save(true);openP('info');panel('info','Event complete!','',`<p>${ev.n} at ${curLoc.n}<br>Earned <b>${peso(pay)}</b> (accessory bonus ${Math.round(S.bonus*100)}%). Company level ${level()}.</p><div class="g3"><button class="primary" onclick="home()">Return to warehouse</button><button onclick="closeP()">Keep playing</button></div>`)}}
 audioTick();
-pl.position.set(P.x,0,P.z);pl.rotation.y=P.yaw;pl.visible=P.tp;HD.set(P.x,1.6,P.z);const d=dirv();if(P.tp){cam.position.copy(HD).addScaledVector(d,-4.2);cam.position.y=Math.max(.4,cam.position.y);cam.lookAt(HD)}else{cam.position.copy(HD);cam.lookAt(LK.copy(HD).add(d))}
+pl.position.set(P.x,0,P.z);pl.rotation.y=P.yaw;pl.visible=P.tp&&!playing;HD.set(P.x,1.6,P.z);const d=dirv();if(P.tp){cam.position.copy(HD).addScaledVector(d,-4.2);cam.position.y=Math.max(.4,cam.position.y);cam.lookAt(HD)}else{cam.position.copy(HD);cam.lookAt(LK.copy(HD).add(d))}
 /* shadows are the costliest pass: refresh them ~15x a second, or right away when gear moves */
 st+=dt;if(moved||st>.066){st=0;rd.shadowMap.needsUpdate=true}
 if(comp)comp.render();else rd.render(scene,cam);ht+=dt;if(ht>.12){ht=0;hud();actions();if(ui==='mix')mixStat()}}

@@ -48,6 +48,6 @@ function crowdUpdate(t,b){const P2=crowd.userData.parts;crowd.userData.p.forEach
  put(P2.head,0,1.6+b*.01,0,Math.sin(t*.007+p.ph)*.12*b,0);put(P2.hair,0,1.6+b*.01,0,Math.sin(t*.007+p.ph)*.12*b,0)});
  for(const k in P2)P2[k].instanceMatrix.needsUpdate=true}
 function envUpdate(t,on,b){if(ledMat){ledMat.emissive.copy(on?hsl((t/2500)%1,1,.5):BLACK);ledMat.emissiveIntensity=on?1.6+b*1.5:0}
-if(crowd){crowd.visible=on;if(on)crowdUpdate(t,b)}
+if(crowd){crowd.visible=false}
 sbeams.forEach(s=>{const v=on&&lightsOn;s.m.visible=v;if(v){s.m.rotation.x=.45+.3*Math.sin(t*.0012+s.ph);s.m.rotation.z=.5*Math.sin(t*.0009+s.ph*2);s.m.material.color.copy(hsl((t/4000+s.ph/6)%1,1,.5));s.m.material.opacity=.1+b*.1}})}
 function setScene(id){const l=LOC.find(x=>x.id===id);curLoc=l;cur=id==='wh'?'wh':'v';build(l);items.forEach(i=>i.m.visible=i.loc===cur);links.forEach(k=>k.ln.visible=k.a.loc===cur);dirty=true;P.x=0;P.z=cur==='wh'?3:9;P.yaw=cur==='wh'?0:PI;P.pitch=0}

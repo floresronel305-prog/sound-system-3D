@@ -1,7 +1,7 @@
 /* rig: every item has a proper place, so buying = installed and ready to play */
-const ORDER=['truss','tn24','mcv','sub','speaker','mixer','amp','dsp','mic','gen','light','led','stage','tool','cable','conn'];
+const ORDER=['truss','tn24','mcv','sub','speaker','mixer','amp','dsp','mic','gen','light','led','stage','tool','cable','conn','laptop','dmx'];
 const SIDE=[-3.5,3.5,-4.8,4.8,-2.3,2.3,-6.1,6.1,-1.1,1.1,0],MID=[0,-1.1,1.1,-2.2,2.2,-3.3,3.3,-4.4,4.4,-5.5,5.5];
-const PLAN={truss:[[-2.2,2.2,-4.6,4.6,0],4.6],tn24:[SIDE,0],mcv:[SIDE,0],sub:[SIDE,0],speaker:[SIDE,0],mixer:[MID,-1.6],amp:[MID,-1.6],dsp:[MID,-1.6],mic:[MID,-2.8],gen:[[-8.6,8.6,-10,10,-11.5,11.5],.5],light:[[-1,1,-2,2,-3,3,-4,4,-5,5,-6,6,0],3.9],led:[[-2,2,-4,4,-6,6,0],6],stage:[[-9.5,9.5,-12,12,-14.5,14.5],3.5],tool:[[-6.3,6.3,-5.4,5.4],3.8],cable:[[-6.3,6.3,-5.4,5.4],3.8],conn:[[-6.3,6.3,-5.4,5.4],3.8]};
+const PLAN={truss:[[-2.2,2.2,-4.6,4.6,0],4.6],tn24:[SIDE,0],mcv:[SIDE,0],sub:[SIDE,0],speaker:[SIDE,0],mixer:[MID,-1.6],amp:[MID,-1.6],dsp:[MID,-1.6],mic:[MID,-2.8],laptop:[MID,-2.2],dmx:[MID,-2.2],gen:[[-8.6,8.6,-10,10,-11.5,11.5],.5],light:[[-1,1,-2,2,-3,3,-4,4,-5,5,-6,6,0],3.9],led:[[-2,2,-4,4,-6,6,0],6],stage:[[-9.5,9.5,-12,12,-14.5,14.5],3.5],tool:[[-6.3,6.3,-5.4,5.4],3.8],cable:[[-6.3,6.3,-5.4,5.4],3.8],conn:[[-6.3,6.3,-5.4,5.4],3.8]};
 function install(it,done){const venue=cur!=='wh',ry=venue?2:0,[xs,depth]=PLAN[it.e.t],Z=d=>venue?15+d:-3-d,t=it.e.t;it.ry=ry;it.vy=0;
 const put=(x,z,y)=>{it.x=x;it.z=z;it.y=y};
 const top=o=>o.y+H(o),busy=(o,x,z,y)=>{const [w,d]=dim(it),[ow,od]=dim(o);return Math.abs(x-o.x)<(w+ow)/2-.05&&Math.abs(z-o.z)<(d+od)/2-.05&&top(o)>y+.01&&o.y<y+H(it)-.01};
