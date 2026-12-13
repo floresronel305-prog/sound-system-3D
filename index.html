@@ -1,11 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ultimate Sound System Simulator 3D</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d14"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d14"></head><body>
 <canvas id="c"></canvas><input type="file" id="mf" accept="audio/*" multiple hidden><div id="rot"><div style="font-size:56px">📱↻</div>Please rotate your phone to landscape<br><small>Ilipat sa landscape para mag-play</small></div><div id="hud"></div><div id="cross"></div><div id="msg"></div>
-<div id="bar"><button onclick="openP('shop')">Shop (B)</button><button onclick="openP('mix')">Mixer (M)</button><button onclick="openP('trav')">Truck (T)</button><button id="cb" onclick="togCable()">Cable (C)</button><button onclick="openP('menu')">Menu (P)</button></div>
+<nav id="bar"><button onclick="openP('shop')">🛒<span>Shop</span></button><button onclick="openP('mix')">🎚<span>Mixer</span></button><button onclick="openP('trav')">🚚<span>Truck</span></button><button id="cb" onclick="togCable()">🔌<span>Cable</span></button><button onclick="openP('menu')">☰<span>Menu</span></button></nav>
+<button id="homeb" onclick="home()">‹ Back to warehouse</button>
+<div id="dock"><button id="auto" onclick="autoWire()">⚡ Auto-Install cables</button><button id="act" onclick="act()"></button></div>
 <div id="joy"><div id="knob"></div></div>
-<div id="tb"><button data-k="e">E</button><button data-k="r">Rot</button><button data-k="v">Cam</button><button data-k="s">Run</button></div>
-<div class="pn" id="menu"></div><div class="pn" id="shop"></div><div class="pn" id="mix"></div><div class="pn" id="trav"></div><div class="pn" id="info"></div>
+<div id="tb"><button data-k="r">⟳ Rotate</button><button data-k="v">📷 Cam</button><button data-k="s">🏃 Run</button></div>
+<div class="pn" id="menu"></div><div class="pn" id="help"></div><div class="pn" id="shop"></div><div class="pn" id="mix"></div><div class="pn" id="trav"></div><div class="pn" id="info"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>

@@ -16,6 +16,9 @@ sound-system-simulator-3d/
 ├── index.html
 ├── style.css
 ├── manifest.json
+├── sw.js
+├── icon-192.png
+├── icon-512.png
 ├── utils.js
 ├── catalog.js
 ├── state.js
@@ -49,6 +52,8 @@ Scripts are plain (non-module) files that share one global scope, so the load or
 | First / third person | V | Cam |
 | Cable mode | C | Cable button |
 | Shop / Mixer / Truck / Menu | B / M / T / P | On-screen buttons |
+| Back | Esc / Backspace | ‹ Back (or phone Back) |
+| Run all cables | Auto-Install button | Auto-Install button |
 
 ## How to play
 
@@ -85,6 +90,14 @@ Open the Mixer (M), press **+ Add your music**, and pick MP3, WAV, OGG or M4A fi
 ## Landscape mode
 
 The game is built for landscape. On phones in portrait it shows a rotate prompt. Press **Fullscreen / Landscape** in the menu (or touch the screen once) to go fullscreen and lock landscape on Android. On iPhone, rotate manually or use Share > Add to Home Screen to launch it fullscreen. `manifest.json` sets landscape and fullscreen for installed use.
+
+## Install as an app
+
+Host over https (GitHub Pages works), open the menu and press **Install app**. When you change files, `sw.js` fetches the new version whenever you are online.
+
+## Brands
+
+Turbulence, Hurricane, Live, Joson, Broadway, DV Audio and JBL. Names belong to their owners; this game is not affiliated with them, and all specs and prices are made-up game values.
 
 ## Saving
 
