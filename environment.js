@@ -1,7 +1,8 @@
+
 /* environment: warehouse, event hall, outdoor plaza, arena, sky, stage, crowd */
 const DUM=new THREE.Object3D();
 let env=null,B={x:20,z:16},ledMat=null,crowd=null,sbeams=[];
-function build(l){if(env){env.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){if(m.map&&m.map.userData.own)m.map.dispose();m.dispose()}});scene.remove(env)}env=new THREE.Group();scene.add(env);crowd=null;sbeams=[];ledMat=null;
+function build(l){if(env){env.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){if(m.map&&m.map.userData&&m.map.userData.own)m.map.dispose();m.dispose()}});scene.remove(env)}env=new THREE.Group();scene.add(env);crowd=null;sbeams=[];ledMat=null;
 const ind=l.k==='wh'||l.k==='hall',night=!!l.night,ZD=l.k==='wh'?18:28,E=(g,m,x,y,z,c)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=c!==false;o.receiveShadow=true;env.add(o);return o},bx=(w,h,d,m,x,y,z,c)=>E(new THREE.BoxGeometry(w,h,d),m,x,y,z,c);
 const steel=Mt(0xc4c8d0,{metalness:1,roughness:.3}),blk=Mt(0x141416,{metalness:.4,roughness:.5});
 scene.environment=ind?envMap('in','#3a3f4a','#6a7080','#3a3a3a',5):night?envMap('n','#05070f','#1a2038','#0a0a0a',1.5):envMap('d','#5b9bff','#dbeaff','#59713d',3);
